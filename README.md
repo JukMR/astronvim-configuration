@@ -1,5 +1,12 @@
 # AstroNvim Template
 
+> **ARCHIVED (Dec 2026):** This config moved to the
+> [dotfiles repo](https://github.com/JuKMR/dotfiles) at
+> `stow/profiles/desktop/nvim/.config/nvim` (with `.config/nvim-vscode`
+> alongside it), deployed via GNU Stow. It now tracks AstroNvim v7 on
+> Neovim 0.13. This repository is a frozen snapshot — do not edit here;
+> make changes in dotfiles.
+
 **NOTE:** This is for AstroNvim v6+
 
 A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
