@@ -59,4 +59,5 @@ Custom behaviour worth knowing:
 - **Line width 120 everywhere** (`textwidth`/`colorcolumn` in `lua/options.lua`, Ruff `lineLength = 120` in `lua/plugins/astrolsp.lua`, StyLua `column_width = 120` in `.stylua.toml`) — unless a project pins its own (a project `ruff.toml`/`pyproject.toml` wins over the Ruff LSP setting).
 - **Python**: `ty` (types) + Ruff (lint/format via LSP), from the `python.base`/`python.ty`/`python.ruff` packs in `lua/community.lua`. No basedpyright/black/isort.
 - **`<Leader>c` copies to the system clipboard** (normal + visual), replacing Astro's close-buffer key. `<Leader>w` saves, `<Leader>W` saves without formatting. Close buffers with `<Leader>bd`/`bc`/`bC` instead.
+- **`<C-q>` safe-quits everything** (`confirm qall`, prompts on unsaved buffers) and **`<C-S-q>` force-quits everything** (`qall!`, discards changes) — replacing Astro's `<C-Q>` = `q!`. Needs a terminal that distinguishes Ctrl+Shift+Q (kitty protocol); legacy terminals may send both chords as plain Ctrl+Q.
 - Trailing whitespace is trimmed on save by an autocmd in `lua/options.lua` (skips Markdown and large buffers).
