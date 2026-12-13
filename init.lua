@@ -1,14 +1,12 @@
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
 
-if vim.g.vscode then
-  package.loaded["vscode"] = {
-    action = function() end,
-    call = function() end,
-    on = function() end,
-    has_config = function() return false end,
-  }
-end
+-- NOTE: VSCode-Nvim does not use this file. VSCode's settings point
+-- vscode-neovim at ~/.config/nvim-vscode/init.lua (a minimal config: shared
+-- mappings + a few VSCode actions), so the old vscode stub / theme-changer /
+-- early-return that lived here was dead code and has been removed. Terminal
+-- Nvim and VSCode-Nvim therefore stay fully separate, with lua/shared/
+-- mappings.lua as the one shared piece. See README.md.
 
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
@@ -34,38 +32,6 @@ if not pcall(require, "lazy") then
 end
 
 require "lazy_setup"
-require "polish"
-
--- Set up theme changer colors for vscode-neovim using neovim ui modifier extension
--- See: https://marketplace.visualstudio.com/items?itemName=JulianIaquinandi.nvim-ui-modifier
-
-if vim.g.vscode then
-  vim.api.nvim_exec(
-    [[
-    " THEME CHANGER
-    function! SetCursorLineNrColorInsert(mode)
-        " Insert mode: blue
-        if a:mode == "i"
-            call VSCodeNotify('nvim-theme.insert')
-
-        " Replace mode: red
-        elseif a:mode == "r"
-            call VSCodeNotify('nvim-theme.replace')
-        endif
-    endfunction
-
-    augroup CursorLineNrColorSwap
-        autocmd!
-        autocmd ModeChanged *:[vV\x16]* call VSCodeNotify('nvim-theme.visual')
-        autocmd ModeChanged *:[R]* call VSCodeNotify('nvim-theme.replace')
-        autocmd InsertEnter * call SetCursorLineNrColorInsert(v:insertmode)
-        autocmd InsertLeave * call VSCodeNotify('nvim-theme.normal')
-        autocmd CursorHold * call VSCodeNotify('nvim-theme.normal')
-        autocmd ModeChanged [vV\x16]*:* call VSCodeNotify('nvim-theme.normal')
-    augroup END
-]],
-    false
-  )
-
-  return
-end
+-- No polish.lua anymore: it was an inactive template (`return` on line 1).
+-- Anything that needs to run last can go in a new lua/polish.lua + require here,
+-- or better in the astrocore `autocmds`/`options` specs (see lua/options.lua).

@@ -10,14 +10,12 @@ return {
       -- Make sure to use the names found in `:Mason`
       ensure_installed = {
         -- install language servers
+        -- NOTE: `ty` (python.ty pack) and `debugpy` (python.base pack) are
+        -- ensured by the astrocommunity python packs in lua/community.lua
         "lua-language-server",
-        "ty",
 
         -- install formatters
         "stylua",
-
-        -- install debuggers
-        "debugpy",
 
         -- install any other package
         "tree-sitter-cli",

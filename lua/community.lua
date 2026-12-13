@@ -6,7 +6,11 @@
 return {
   "AstroNvim/astrocommunity",
   { import = "astrocommunity.pack.lua" },
-  { import = "astrocommunity.recipes.vscode" },
+  -- Python: treesitter/venv/DAP (base) + ty type-checking + ruff lint/format.
+  -- Kept lean on purpose: ty + the ruff LSP (no basedpyright/black/isort).
+  { import = "astrocommunity.pack.python.base" },
+  { import = "astrocommunity.pack.python.ty" },
+  { import = "astrocommunity.pack.python.ruff" },
   -- keep nvim fast on huge files (gcode, logs, dumps): disables folding, swapfile,
   -- syntax, treesitter, lsp, ... above `filesize` (default 2 MiB)
   -- NOTE: this is the astrocommunity.editing-support.bigfile-nvim module, spelled out

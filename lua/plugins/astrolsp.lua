@@ -10,8 +10,8 @@ return {
   opts = {
     -- Configuration table of features provided by AstroLSP
     features = {
-      codelens = true, -- enable/disable codelens refresh on start
-      inlay_hints = false, -- enable/disable inlay hints on start
+      codelens = false, -- off: refresh churn on every InsertLeave/BufEnter, rarely used in terminal nvim
+      inlay_hints = true, -- on: matches the VSCode experience
       semantic_tokens = true, -- enable/disable semantic token highlighting
     },
     -- customize lsp formatting options
@@ -43,6 +43,18 @@ return {
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
+      -- Preferred line width is 120 (matches textwidth/colorcolumn in lua/options.lua
+      -- and ruff.lineLength in VSCode). Ruff LSP settings live under init_options,
+      -- and "filesystemFirst" makes a project-level ruff.toml / pyproject.toml
+      -- pinning line-length win over this editor default.
+      ruff = {
+        init_options = {
+          settings = {
+            lineLength = 120,
+            configurationPreference = "filesystemFirst",
+          },
+        },
+      },
     },
     -- customize how language servers are attached
     handlers = {
